@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetNode | Store & Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/pednode.css">
+</head>
+<body class="role-user">
+
+<div class="app-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="avatar">PN</div>
+            <div class="user-meta">
+                <span class="user-welcome">Bienvenido,</span>
+                <span class="user-name">Nicolas Bedoya</span>
+            </div>
+        </div>
+
+        <div class="role-section">
+            <label>Rol de Acceso</label>
+            <select id="role-selector" class="role-select">
+                <option value="user">👤 Usuario Común</option>
+                <option value="designer">🎨 Designer</option>
+                <option value="dev">💻 Developer (Admin)</option>
+            </select>
+        </div>
+
+        <nav class="nav-menu">
+            <p class="menu-label">Categorías</p>
+            <ul>
+                <li class="nav-item active" data-cat="todos"><span>🐾</span> Todos</li>
+                <li class="nav-item" data-cat="alimento"><span>🍖</span> Alimentos</li>
+                <li class="nav-item" data-cat="juguetes"><span>🎾</span> Juguetes</li>
+                <li class="nav-item" data-cat="accesorios"><span>🛍️</span> Accesorios</li>
+                <li class="nav-item" data-cat="aseo"><span>🧹</span> Aseo</li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="buscador" placeholder="¿Qué busca tu mascota hoy?" class="neon-input">
+            </div>
+            <button id="btn-carrito" class="btn-cart-top">
+                <span class="cart-label">Carrito</span>
+                <div class="cart-icon-wrapper">
+                    🛒 <span id="cart-count" class="cart-badge">0</span>
+                </div>
+            </button>
+        </header>
+
+        <div class="content-body">
+            <h1 id="categoria-titulo">Todos los Productos</h1>
+
+            <section class="panel-admin admin-only">
+                <div class="panel-header">
+                    <span class="icon">⚙️</span>
+                    <h2>Gestión de Inventario</h2>
+                </div>
+                <form id="form-agregar" class="admin-grid-form">
+                    <input type="text" id="nuevo-nombre" placeholder="Nombre del producto" required>
+                    <input type="number" id="nuevo-precio" placeholder="Precio ($)" required>
+                    <input type="text" id="nuevo-emoji" placeholder="Emoji (ej: 🦴)" required>
+                    <select id="nueva-cat">
+                        <option value="alimento">Alimento</option>
+                        <option value="juguetes">Juguete</option>
+                        <option value="accesorios">Accesorio</option>
+                        <option value="aseo">Aseo</option>
+                    </select>
+                    <button type="submit" class="btn-add-stock dev-only">Añadir al Stock</button>
+                </form>
+                <p class="designer-msg designer-only">Visualización de diseño activa (Modo Lectura).</p>
+            </section>
+
+            <section id="catalogo" class="grid-productos"></section>
+        </div>
+    </main>
+</div>
+
+<!-- Modal Carrito -->
+<div id="modal-carrito" class="modal">
+    <div class="neon-modal">
+        <div class="modal-header">
+            <h2>Tu Carrito <span class="highlight">PetNode</span></h2>
+            <button id="cerrar-btn" class="close-btn">&times;</button>
+        </div>
+        <div id="items-carrito" class="cart-scroll-area"></div>
+        <div class="modal-footer">
+            <div class="price-container">
+                <span>Total Estimado</span>
+                <span id="total-precio" class="neon-price">$0.00</span>
+            </div>
+            <div class="footer-buttons">
+                <button id="vaciar-btn" class="btn-clean">Limpiar Carrito</button>
+                <button class="btn-checkout">Confirmar Pedido</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast de confirmación -->
+<div id="toast" class="toast">
+    <span class="toast-icon" id="toast-icon">🛒</span>
+    <div class="toast-body">
+        <span class="toast-title" id="toast-title">Producto añadido</span>
+        <span class="toast-sub" id="toast-sub">Se agregó al carrito</span>
+    </div>
+    <div class="toast-progress"></div>
+</div>
+
+<script src="JS/pednode.js"></script>
+</body>
+</html>
